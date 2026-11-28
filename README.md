@@ -22,6 +22,7 @@ The script may ask for your password when macOS or Ubuntu needs administrator ac
 
 - Installs Homebrew on macOS and Ubuntu WSL.
 - Installs packages from `packages/Brewfile`.
+- Installs [Kiri](https://runkiri.com) on macOS for Docker. It ships its own `docker`, Compose, and buildx, so the Brewfile installs those only on Ubuntu WSL. Open Kiri once after the first install to set up the `docker` command, the `kiri` Docker context, and the Docker socket.
 - Installs Ubuntu WSL prerequisites from `packages/ubuntu-apt.txt`.
 - Installs `uv` with Astral's official installer.
 - Installs Python 3.14 with `uv`.
