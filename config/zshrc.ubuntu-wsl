@@ -5,6 +5,10 @@ elif [ -x "$HOME/.linuxbrew/bin/brew" ]; then
     eval "$("$HOME/.linuxbrew/bin/brew" shellenv)"
 fi
 HOMEBREW_PREFIX="$(brew --prefix)"
+# Unexport and de-duplicate FPATH (brew shellenv exports and prepends it on every zsh startup)
+typeset +x -U fpath FPATH
+# Repair stale Homebrew zsh Cellar function paths inherited from before a zsh upgrade
+() { local d; local -a next; for d in $fpath; do if [[ -n $HOMEBREW_CELLAR && $d == $HOMEBREW_CELLAR/zsh/*/share/zsh/functions && ! -d $d ]]; then [[ -d $HOMEBREW_PREFIX/share/zsh/functions ]] && next+=("$HOMEBREW_PREFIX/share/zsh/functions"); else next+=("$d"); fi; done; fpath=("${next[@]}"); }
 
 # Local binaries
 export PATH="$HOME/.local/bin:$PATH"
